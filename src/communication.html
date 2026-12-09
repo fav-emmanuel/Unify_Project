@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unify - Communication & Inbox</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main Navigation">
+            <h1><a href="index.html">Unify</a></h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="communication.html" style="color: var(--primary-color); font-weight: 700;">Inbox & Chat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Communication & Notification Hub</h2>
+            <p>Message students and companies directly, track message delivery statuses, and receive alerts for events matching your interests.</p>
+        </section>
+
+        <!-- Sub-navigation Tabs -->
+        <div class="comm-tabs">
+            <button type="button" class="tab-btn active" data-tab="messaging-view">Direct Messaging</button>
+            <button type="button" class="tab-btn" data-tab="notifications-view">
+                Notifications & Event Alerts <span id="notif-badge" class="badge-pill">3</span>
+            </button>
+        </div>
+
+        <!-- VIEW 1: DIRECT MESSAGING (User Story 77 / Task 79) -->
+        <section id="messaging-view" class="comm-panel active">
+            <div class="chat-layout">
+                <!-- Contacts Sidebar -->
+                <aside class="contacts-sidebar">
+                    <div class="sidebar-header">
+                        <h3>Conversations</h3>
+                        <select id="contact-filter" aria-label="Filter contacts">
+                            <option value="all">All Contacts</option>
+                            <option value="Student">Students</option>
+                            <option value="Company">Companies</option>
+                        </select>
+                    </div>
+                    <ul id="contact-list" class="contact-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </aside>
+
+                <!-- Active Chat Pane -->
+                <div class="chat-window">
+                    <div class="chat-header" id="chat-header">
+                        <div>
+                            <h3 id="active-contact-name">Select a conversation</h3>
+                            <span id="active-contact-role" class="tag-badge" style="background-color: var(--primary-color);">Student</span>
+                        </div>
+                        <span id="delivery-indicator" class="status-text">Ready</span>
+                    </div>
+
+                    <div id="chat-messages" class="chat-messages">
+                        <!-- Messages populated by JS -->
+                    </div>
+
+                    <form id="message-form" class="chat-input-bar">
+                        <input type="text" id="message-input" placeholder="Write a message to a student or company..." required autocomplete="off">
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: NOTIFICATIONS & EVENT ALERTS (User Stories 39 & 48 / Tasks 95 & 80) -->
+        <section id="notifications-view" class="comm-panel" style="display: none;">
+            <div class="split-container">
+                <!-- Left Pane: Message Delivery & Inbox Notifications -->
+                <div class="split-pane">
+                    <div class="hero" style="text-align: left; height: 100%; box-sizing: border-box;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3>Message Activity & Status</h3>
+                            <button type="button" id="clear-notifs-btn" class="small-btn">Mark All Read</button>
+                        </div>
+                        <p style="font-size: 13px; color: #666;">Verify when messages are sent, in transit, or received between users.</p>
+                        <ul id="message-notif-list" class="notif-feed">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Pane: Relevant Event Notifications -->
+                <div class="split-pane">
+                    <div class="hero" style="text-align: left; height: 100%; box-sizing: border-box;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3>Relevant Event Alerts</h3>
+                            <button type="button" id="simulate-event-btn" class="small-btn">+ Simulate New Event</button>
+                        </div>
+                        <p style="font-size: 13px; color: #666;">Automatic alerts triggered when events matching your interests are created.</p>
+                        
+                        <div class="interest-tags" style="margin: 12px 0;">
+                            <span class="tag-badge" style="background-color: var(--primary-color);">Software Engineering</span>
+                            <span class="tag-badge" style="background-color: #d48ba8;">Tech Placements</span>
+                            <span class="tag-badge" style="background-color: #8fa88e;">Hackathons</span>
+                        </div>
+
+                        <ul id="event-notif-list" class="notif-feed">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Unify Project. All rights reserved.</p>
+    </footer>
+
+    <script src="communication.js"></script>
+</body>
+</html>
